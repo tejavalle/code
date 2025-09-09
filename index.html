@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://readdy.link/share/b1233b6d9a260dab8e6a62dbcf142504 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script type="text/javascript" crossorigin="anonymous" async="" src="./Subway Surfers - Endless Running Game_files/array.js.download"></script><script src="./Subway Surfers - Endless Running Game_files/e.js.download"></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Surfers - Endless Running Game</title>
+    <script src="./Subway Surfers - Endless Running Game_files/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#ff6b35',secondary:'#4ecdc4'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Subway Surfers - Endless Running Game_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="./Subway Surfers - Endless Running Game_files/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        .game-container {
+            background: linear-gradient(180deg, #87ceeb 0%, #4682b4 50%, #2f4f4f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .track-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            top: 0;
+        }
+        .character {
+            transition: all 0.3s ease;
+        }
+        .obstacle {
+            animation: moveDown 2s linear infinite;
+        }
+        .coin {
+            animation: moveDown 3s linear infinite, rotate 2s linear infinite;
+        }
+        .power-up {
+            animation: moveDown 2.5s linear infinite, pulse 1s ease-in-out infinite alternate;
+        }
+        @keyframes moveDown {
+            from { transform: translateY(-100px); }
+            to { transform: translateY(100vh); }
+        }
+        @keyframes rotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .speed-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                rgba(255, 255, 255, 0.1) 2px,
+                transparent 4px
+            );
+            animation: speedEffect 0.1s linear infinite;
+        }
+        @keyframes speedEffect {
+            from { transform: translateX(0); }
+            to { transform: translateX(-10px); }
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: particleFloat 0.5s ease-out forwards;
+        }
+        @keyframes particleFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-50px) scale(0.5); }
+        }
+        .warning-indicator {
+            animation: warningBlink 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes warningBlink {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-1{bottom:0.25rem}.bottom-1\/2{bottom:50%}.bottom-1\/3{bottom:33.333333%}.bottom-2{bottom:0.5rem}.bottom-20{bottom:5rem}.bottom-4{bottom:1rem}.left-0{left:0px}.left-1{left:0.25rem}.left-1\/2{left:50%}.left-1\/3{left:33.333333%}.left-2{left:0.5rem}.left-4{left:1rem}.right-1{right:0.25rem}.right-1\/3{right:33.333333%}.right-2{right:0.5rem}.right-4{right:1rem}.top-0{top:0px}.top-1{top:0.25rem}.top-1\/4{top:25%}.top-16{top:4rem}.top-2{top:0.5rem}.top-4{top:1rem}.top-6{top:1.5rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.mx-4{margin-left:1rem;margin-right:1rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.flex{display:flex}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.h-screen{height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-md{max-width:28rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.items-center{align-items:center}.justify-center{justify-content:center}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.\!rounded-button{border-radius:8px !important}.rounded{border-radius:8px}.rounded-2xl{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:16px}.rounded-xl{border-radius:20px}.border{border-width:1px}.border-4{border-width:4px}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-gray-500{--tw-bg-opacity:1;background-color:rgb(107 114 128 / var(--tw-bg-opacity, 1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-orange-500\/90{background-color:rgb(249 115 22 / 0.9)}.bg-primary{--tw-bg-opacity:1;background-color:rgb(255 107 53 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-secondary{--tw-bg-opacity:1;background-color:rgb(78 205 196 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-yellow-600{--tw-bg-opacity:1;background-color:rgb(202 138 4 / var(--tw-bg-opacity, 1))}.bg-yellow-700{--tw-bg-opacity:1;background-color:rgb(161 98 7 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-black\/50{--tw-gradient-from:rgb(0 0 0 / 0.5) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-800{--tw-gradient-from:#1e40af var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 64 175 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gray-600{--tw-gradient-from:#4b5563 var(--tw-gradient-from-position);--tw-gradient-to:rgb(75 85 99 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-400{--tw-gradient-from:#c084fc var(--tw-gradient-from-position);--tw-gradient-to:rgb(192 132 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-300{--tw-gradient-from:#fde047 var(--tw-gradient-from-position);--tw-gradient-to:rgb(253 224 71 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-400{--tw-gradient-from:#facc15 var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 204 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-500{--tw-gradient-from:#eab308 var(--tw-gradient-from-position);--tw-gradient-to:rgb(234 179 8 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-blue-900{--tw-gradient-to:#1e3a8a var(--tw-gradient-to-position)}.to-gray-900{--tw-gradient-to:#111827 var(--tw-gradient-to-position)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-purple-700{--tw-gradient-to:#7e22ce var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.to-yellow-600{--tw-gradient-to:#ca8a04 var(--tw-gradient-to-position)}.to-yellow-700{--tw-gradient-to:#a16207 var(--tw-gradient-to-position)}.p-8{padding:2rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.opacity-60{opacity:0.6}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-black\/80:hover{background-color:rgb(0 0 0 / 0.8)}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-primary\/90:hover{background-color:rgb(255 107 53 / 0.9)}.hover\:bg-secondary\/90:hover{background-color:rgb(78 205 196 / 0.9)}</style><link type="image/png" rel="icon" href="https://public.readdy.ai/gen_page/readdy-logo.png"><link rel="stylesheet" href="./Subway Surfers - Endless Running Game_files/css2(1)"><link type="text/css" rel="stylesheet" href="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/css/mcafee_fonts.css"></head>
+<body class="bg-gray-900 overflow-hidden">
+    <div class="game-container w-full h-screen relative" style="background-image: url(&#39;https://readdy.ai/api/search-image?query=urban%20subway%20tunnel%20with%20graffiti%20walls%20colorful%20street%20art%20underground%20train%20tracks%20perspective%20view%20dynamic%20lighting%20modern%20city%20underground%20atmosphere%20detailed%20environment&amp;width=1920&amp;height=1080&amp;seq=subway-bg&amp;orientation=landscape&#39;)">
+        
+        <div class="speed-lines opacity-60"></div>
+        
+        <div class="track-line left-1/3"></div>
+        <div class="track-line left-1/2"></div>
+        <div class="track-line right-1/3"></div>
+        
+        <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-black/50 to-transparent z-10"></div>
+        
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-6">
+            <div class="flex items-center gap-2 bg-black/60 px-4 py-2 rounded-lg">
+                <span class="text-white text-lg font-bold">Score:</span>
+                <span class="text-yellow-400 text-xl font-bold" id="score">257,603</span>
+            </div>
+            <div class="flex items-center gap-2 bg-black/60 px-3 py-2 rounded-lg">
+                <span class="text-white text-sm">x</span>
+                <span class="text-orange-400 text-lg font-bold" id="multiplier">30</span>
+            </div>
+        </div>
+        
+        <div class="absolute top-4 right-4 z-20 flex items-center gap-4">
+            <div class="flex items-center gap-2 bg-black/60 px-4 py-2 rounded-lg">
+                <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-coin-fill text-yellow-400 text-lg"></i>
+                </div>
+                <span class="text-white text-lg font-bold" id="coins">2,110</span>
+            </div>
+            <button class="w-10 h-10 flex items-center justify-center bg-black/60 rounded-lg hover:bg-black/80 transition-colors !rounded-button" id="pauseBtn">
+                <i class="ri-pause-line text-white text-lg"></i>
+            </button>
+        </div>
+        
+        <div class="absolute top-16 left-1/2 transform -translate-x-1/2 z-20">
+            <div class="flex items-center gap-3 bg-black/60 px-6 py-3 rounded-xl">
+                <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-flashlight-fill text-yellow-400 text-lg"></i>
+                </div>
+                <div class="w-32 h-2 bg-gray-700 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full transition-all duration-300" style="width: 75%"></div>
+                </div>
+                <span class="text-white text-sm font-medium">Jetpack</span>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-1/3 left-1/2 transform -translate-x-1/2 character z-10" id="player" style="left: 50%; transform: translateY(0px);">
+            <div class="w-16 h-20 bg-gradient-to-b from-blue-500 to-blue-700 rounded-lg relative shadow-lg">
+                <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-yellow-600 rounded-full"></div>
+                <div class="absolute bottom-2 left-2 w-3 h-6 bg-red-600 rounded"></div>
+                <div class="absolute bottom-2 right-2 w-3 h-6 bg-red-600 rounded"></div>
+            </div>
+        </div>
+        
+        <div class="obstacle absolute w-12 h-16 bg-gray-800 rounded" style="left: 33%; top: -100px; z-index: 5;">
+            <div class="w-full h-full bg-gradient-to-b from-gray-600 to-gray-900 rounded shadow-lg"></div>
+        </div>
+        
+        <div class="obstacle absolute w-14 h-12 bg-yellow-600 rounded" style="left: 50%; top: -150px; z-index: 5;">
+            <div class="w-full h-full bg-gradient-to-b from-yellow-500 to-yellow-700 rounded shadow-lg"></div>
+        </div>
+        
+        <div class="coin absolute w-8 h-8 bg-yellow-400 rounded-full shadow-lg" style="left: 45%; top: -200px; z-index: 5;">
+            <div class="w-full h-full bg-gradient-to-br from-yellow-300 to-yellow-600 rounded-full flex items-center justify-center">
+                <i class="ri-coin-fill text-yellow-800 text-sm"></i>
+            </div>
+        </div>
+        
+        <div class="coin absolute w-8 h-8 bg-yellow-400 rounded-full shadow-lg" style="left: 55%; top: -250px; z-index: 5;">
+            <div class="w-full h-full bg-gradient-to-br from-yellow-300 to-yellow-600 rounded-full flex items-center justify-center">
+                <i class="ri-coin-fill text-yellow-800 text-sm"></i>
+            </div>
+        </div>
+        
+        <div class="power-up absolute w-10 h-10 bg-purple-600 rounded-lg shadow-lg" style="left: 40%; top: -300px; z-index: 5;">
+            <div class="w-full h-full bg-gradient-to-br from-purple-400 to-purple-700 rounded-lg flex items-center justify-center">
+                <i class="ri-rocket-2-fill text-white text-lg"></i>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-20 left-4 z-20">
+            <div class="bg-black/60 px-4 py-2 rounded-lg">
+                <div class="text-white text-sm mb-1">Mission Progress</div>
+                <div class="flex items-center gap-2">
+                    <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <span class="text-green-400 text-xs">3/5</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-20 right-4 z-20">
+            <div class="bg-orange-500/90 px-4 py-2 rounded-lg animate-pulse">
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 flex items-center justify-center">
+                        <i class="ri-trophy-fill text-white text-sm"></i>
+                    </div>
+                    <span class="text-white text-sm font-medium">Near Miss Combo x5!</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-1/2 left-1/2 transform -translate-x-1/2 translate-y-20 z-15" id="policeChaser">
+            <div class="w-12 h-16 bg-gradient-to-b from-blue-800 to-blue-900 rounded-lg relative shadow-lg">
+                <div class="absolute top-1 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-700 rounded-full"></div>
+                <div class="absolute top-6 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-silver-400 rounded"></div>
+                <div class="absolute bottom-1 left-1 w-2 h-4 bg-black rounded"></div>
+                <div class="absolute bottom-1 right-1 w-2 h-4 bg-black rounded"></div>
+            </div>
+        </div>
+        
+        <div class="warning-indicator absolute top-1/4 left-1/3 w-16 h-16 border-4 border-red-500 rounded-full flex items-center justify-center z-15" style="display: none;" id="warningIndicator">
+            <i class="ri-error-warning-fill text-red-500 text-2xl"></i>
+        </div>
+    </div>
+    
+    <div class="fixed inset-0 bg-black/80 z-30 hidden items-center justify-center" id="pauseMenu">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Game Paused</h2>
+                <p class="text-gray-600">Take a break and resume when ready</p>
+            </div>
+            
+            <div class="space-y-4">
+                <button class="w-full bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap" id="resumeBtn">
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-play-fill text-lg"></i>
+                        </div>
+                        Resume Game
+                    </div>
+                </button>
+                
+                <button class="w-full bg-secondary text-white py-3 px-6 rounded-lg font-medium hover:bg-secondary/90 transition-colors !rounded-button whitespace-nowrap" id="restartBtn">
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-refresh-line text-lg"></i>
+                        </div>
+                        Restart Game
+                    </div>
+                </button>
+                
+                <button class="w-full border border-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-50 transition-colors !rounded-button whitespace-nowrap" id="settingsBtn">
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-settings-3-line text-lg"></i>
+                        </div>
+                        Settings
+                    </div>
+                </button>
+                
+                <button class="w-full border border-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-50 transition-colors !rounded-button whitespace-nowrap" id="exitBtn">
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-logout-box-line text-lg"></i>
+                        </div>
+                        Exit to Menu
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 px-6 py-3 rounded-xl z-20">
+        <div class="flex items-center gap-4 text-white text-sm">
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                    <i class="ri-arrow-left-line"></i>
+                </div>
+                <span>Swipe Left/Right</span>
+            </div>
+            <div class="w-px h-4 bg-gray-500"></div>
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                    <i class="ri-arrow-up-line"></i>
+                </div>
+                <span>Swipe Up to Jump</span>
+            </div>
+            <div class="w-px h-4 bg-gray-500"></div>
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 flex items-center justify-center">
+                    <i class="ri-arrow-down-line"></i>
+                </div>
+                <span>Swipe Down to Roll</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" crossorigin="anonymous" src="./Subway Surfers - Endless Running Game_files/surveys.js.download"></script><script type="text/javascript" crossorigin="anonymous" src="./Subway Surfers - Endless Running Game_files/config.js.download"></script><script type="text/javascript" crossorigin="anonymous" src="./Subway Surfers - Endless Running Game_files/dead-clicks-autocapture.js.download"></script><script id="gameControls">
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameContainer = document.querySelector('.game-container');
+            const player = document.getElementById('player');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const pauseMenu = document.getElementById('pauseMenu');
+            const resumeBtn = document.getElementById('resumeBtn');
+            const restartBtn = document.getElementById('restartBtn');
+            const warningIndicator = document.getElementById('warningIndicator');
+            
+            let currentLane = 1;
+            let isJumping = false;
+            let isRolling = false;
+            let gameRunning = true;
+            
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+            
+            function updatePlayerPosition() {
+                const lanePositions = ['33%', '50%', '67%'];
+                player.style.left = lanePositions[currentLane];
+            }
+            
+            function handleSwipe() {
+                const deltaX = touchEndX - touchStartX;
+                const deltaY = touchEndY - touchStartY;
+                const minSwipeDistance = 50;
+                
+                if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                    if (Math.abs(deltaX) > minSwipeDistance) {
+                        if (deltaX > 0 && currentLane < 2) {
+                            currentLane++;
+                            updatePlayerPosition();
+                        } else if (deltaX < 0 && currentLane > 0) {
+                            currentLane--;
+                            updatePlayerPosition();
+                        }
+                    }
+                } else {
+                    if (Math.abs(deltaY) > minSwipeDistance) {
+                        if (deltaY < 0 && !isJumping) {
+                            jump();
+                        } else if (deltaY > 0 && !isRolling) {
+                            roll();
+                        }
+                    }
+                }
+            }
+            
+            function jump() {
+                isJumping = true;
+                player.style.transform = 'translateY(-60px)';
+                setTimeout(() => {
+                    player.style.transform = 'translateY(0)';
+                    isJumping = false;
+                }, 600);
+            }
+            
+            function roll() {
+                isRolling = true;
+                player.style.transform = 'scaleY(0.5) translateY(20px)';
+                setTimeout(() => {
+                    player.style.transform = 'scaleY(1) translateY(0)';
+                    isRolling = false;
+                }, 400);
+            }
+            
+            gameContainer.addEventListener('touchstart', function(e) {
+                if (!gameRunning) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            });
+            
+            gameContainer.addEventListener('touchend', function(e) {
+                if (!gameRunning) return;
+                touchEndX = e.changedTouches[0].clientX;
+                touchEndY = e.changedTouches[0].clientY;
+                handleSwipe();
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (!gameRunning) return;
+                
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        if (currentLane > 0) {
+                            currentLane--;
+                            updatePlayerPosition();
+                        }
+                        break;
+                    case 'ArrowRight':
+                        if (currentLane < 2) {
+                            currentLane++;
+                            updatePlayerPosition();
+                        }
+                        break;
+                    case 'ArrowUp':
+                    case ' ':
+                        if (!isJumping) jump();
+                        break;
+                    case 'ArrowDown':
+                        if (!isRolling) roll();
+                        break;
+                }
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                gameRunning = false;
+                pauseMenu.classList.remove('hidden');
+                pauseMenu.classList.add('flex');
+            });
+            
+            resumeBtn.addEventListener('click', function() {
+                gameRunning = true;
+                pauseMenu.classList.add('hidden');
+                pauseMenu.classList.remove('flex');
+            });
+            
+            restartBtn.addEventListener('click', function() {
+                location.reload();
+            });
+        });
+    </script>
+    
+    <script id="gameEffects">
+        document.addEventListener('DOMContentLoaded', function() {
+            function createParticleEffect(x, y) {
+                for (let i = 0; i < 5; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = x + Math.random() * 20 - 10 + 'px';
+                    particle.style.top = y + Math.random() * 20 - 10 + 'px';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 500);
+                }
+            }
+            
+            function showWarning() {
+                const warning = document.getElementById('warningIndicator');
+                warning.style.display = 'flex';
+                setTimeout(() => {
+                    warning.style.display = 'none';
+                }, 2000);
+            }
+            
+            setInterval(() => {
+                if (Math.random() < 0.3) {
+                    showWarning();
+                }
+            }, 5000);
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('coin')) {
+                    createParticleEffect(e.clientX, e.clientY);
+                }
+            });
+        });
+    </script>
+    
+    <script id="scoreSystem">
+        document.addEventListener('DOMContentLoaded', function() {
+            let score = 245680;
+            let coins = 1847;
+            let multiplier = 12;
+            
+            const scoreElement = document.getElementById('score');
+            const coinsElement = document.getElementById('coins');
+            const multiplierElement = document.getElementById('multiplier');
+            
+            function updateScore() {
+                score += Math.floor(Math.random() * 50) + 10;
+                scoreElement.textContent = score.toLocaleString();
+            }
+            
+            function updateCoins() {
+                if (Math.random() < 0.3) {
+                    coins += Math.floor(Math.random() * 5) + 1;
+                    coinsElement.textContent = coins.toLocaleString();
+                }
+            }
+            
+            function updateMultiplier() {
+                if (Math.random() < 0.1) {
+                    multiplier = Math.min(multiplier + 1, 30);
+                    multiplierElement.textContent = multiplier;
+                }
+            }
+            
+            setInterval(() => {
+                updateScore();
+                updateCoins();
+                updateMultiplier();
+            }, 1000);
+        });
+    </script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'O_tVyajg4LuYt-Hl7t7-Bg';
+    window.host = 'readdy.ai';
+</script>
+<script src="./Subway Surfers - Endless Running Game_files/share.js.download"></script>
+<div id="watermark" class="group" style="position: fixed; bottom: 48px; right: 46px; width: 184px; height: 39px; background-color: rgb(240, 240, 240); border-style: solid; border-width: 3px; border-radius: 12px; border-image-slice: 3; border-image-width: 3px; border-image-outset: 0; border-color: rgb(229, 231, 235); display: flex; align-items: center; justify-content: center; cursor: pointer;"><div class="designed-by" style="color: rgb(93, 93, 93); font-family: &quot;Secular One&quot;; font-size: 12px; line-height: 20px; font-weight: 400; padding-left: 12px;">Designed by</div><img src="./Subway Surfers - Endless Running Game_files/watermark.png" style="width: 86px; margin-left: 0px;"></div><span id="PING_CONTENT_DLS_POPUP" style="display: none;"></span><div style="background-color: transparent; border: none; bottom: 15px; display: block; margin: 0px; opacity: 1; padding: 0px; position: fixed; right: 15px; z-index: 2147483647;"><template shadowrootmode="closed"><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Thin.ttf") format("truetype");font-weight:100;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ThinItalic.ttf") format("truetype");font-weight:100;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLight.ttf") format("truetype");font-weight:200;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLightItalic.ttf") format("truetype");font-weight:200;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Light.ttf") format("truetype");font-weight:300;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-LightItalic.ttf") format("truetype");font-weight:300;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Italic.ttf") format("truetype");font-weight:400;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Medium.ttf") format("truetype");font-weight:500;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-MediumItalic.ttf") format("truetype");font-weight:500;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBoldItalic.ttf") format("truetype");font-weight:600;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Bold.ttf") format("truetype");font-weight:700;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBoldItalic.ttf") format("truetype");font-weight:800;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Black.ttf") format("truetype");font-weight:900;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BlackItalic.ttf") format("truetype");font-weight:900;font-style:italic}*{border:0;box-sizing:border-box;font:inherit;font-family:"McAfeePoppins",Helvetica,Arial;font-size:100%;margin:0;padding:0;vertical-align:baseline;outline:none}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}html,body{background-color:#f5f6fa;font-family:"McAfeePoppins",Helvetica,Arial;line-height:1;height:100%;width:100%}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:after,blockquote:before,q:after,q:before{content:"";content:none}table{border-collapse:collapse;border-spacing:0}b{font-weight:bold}img{display:block}.dls__container{align-items:center;display:flex;margin:0 auto;margin-top:50px;position:relative}.dls__popup__expanded{align-items:center;overflow:hidden;border-radius:100px;cursor:pointer;display:flex;left:0;padding:15px;position:absolute;height:95px;width:383px;background-color:#fff;transition:all .3s ease-in-out}.dls__popup__expanded .dls__icon{height:65px;width:73px}.content{margin-left:12px}.content .content__images{display:flex;align-items:center;width:250px}.content .content__images .seperator__line{margin-left:5px;margin-right:10px}.content .content__images #dls_close_icon{cursor:pointer;margin-left:auto;margin-right:0px}.content p{font-family:"McAfeePoppins",Helvetica,Arial;font-weight:"400";font-size:14px;line-height:20px;margin-top:8px;color:#4258ff;width:250px;cursor:pointer}.shield{overflow:hidden;box-shadow:0px 2px 4px 0px rgba(33,41,52,.12),0px -1px 2px 0px rgba(0,0,0,.08);align-items:center;border-radius:100px;bottom:0;display:flex;height:95px;justify-content:center;position:absolute;right:0;width:383px;transition:all .3s ease-in-out}.shield__circle{display:flex;justify-content:center;align-items:center;width:55px;height:55px;background-color:#c01818;transition:all .6s ease-in-out .2s;z-index:1;opacity:0}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/download_scan_popup.css.map*/</style><div class="dls__container">
+  <div class="shield" style="background: transparent; opacity: 0.1; display: none;">
+    <div class="shield__circle" style="opacity: 1;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_white.svg?secret=k50bkp" x-mcsrc="" id="dls_ballon_icon" x-mcsrcparsed="true">
+    </div>
+    <div class="dls__popup__expanded" style="opacity: 0;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/download_scan_icon.svg?secret=k50bkp" x-mcsrc="" class="dls__icon" x-mcsrcparsed="true">
+      <div class="content">
+        <div class="content__images">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_red.svg?secret=k50bkp" x-mcsrc="" id="dls_mcafee_logo" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/seperator_line.svg?secret=k50bkp" x-mcsrc="" class="seperator__line" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/webadvisor.svg?secret=k50bkp" x-mcsrc="" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/close-outline.svg?secret=k50bkp" x-mcsrc="" id="dls_close_icon" x-mcsrcparsed="true">
+        </div>
+        <p id="download_scan_popup_expanded_descriptions">Your download's being scanned. We'll let you know if there's an issue.</p>
+      </div>
+    </div>
+  </div>
+</div><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+.mc-interactive-balloon{position:absolute;right:-50px;bottom:8px;box-shadow:rgba(0,0,0,.12) 0px 0px 10px;height:40px;width:40px;background:#1671ee;border-radius:20px;display:flex;justify-content:center;align-items:center}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/interactive_balloon.css.map*/</style></template></div></body></html>
